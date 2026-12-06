@@ -2,6 +2,16 @@
 
 A PyTorch Transformer training prototype and the implemented neural foundation of a broader cognitive intelligence research project. I implemented the decoder, optimizer and precision helpers, and checkpoint restoration for deterministic continuation.
 
+## Why build the foundation?
+
+Training results are difficult to evaluate when the model, precision, token budget and restart behavior are hidden. I implemented a decoder and the training pieces directly in PyTorch to make those decisions inspectable. R0-A is the verified neural foundation of a larger research direction; the released implementation is the decoder and training infrastructure.
+
+| Explore | What is in this release |
+| --- | --- |
+| [Model architecture](MODEL.md) | Six decoder blocks, eight query heads and two KV heads, exact parameter accounting and grouped-attention diagram |
+| [Training and checkpointing](TRAINING.md) | Batch/loss, precision, optimizer and token schedule, deterministic resume and evidence-gated roadmap |
+| [Reproduction](#verify-on-cpu) | Hash-pinned CPU test path and the recorded local CUDA procedure |
+
 ## Three separate checks
 
 | Check | Configuration | Measured result |
@@ -21,7 +31,7 @@ The figure uses the stored synthetic CPU result. It shows two model evaluation s
 The decoder uses grouped-query attention, rotary positions, RMSNorm, SwiGLU and tied embeddings.
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[Fixed shifted token batch] --> B[Decoder-only Transformer]
   B --> C[Token cross-entropy]
   C --> D[Gradient clipping and AdamW]

@@ -1,0 +1,10 @@
+{
+  "groups": {
+    "Tied embedding and head": 4194304,
+    "RMSNorm": 3328,
+    "Attention": 983040,
+    "SwiGLU": 4718592
+  },
+  "total_unique": 9899264,
+  "tied": true
+}
