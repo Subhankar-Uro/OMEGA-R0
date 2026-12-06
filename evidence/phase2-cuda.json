@@ -1,0 +1,35 @@
+{
+  "device": "cuda",
+  "default_forward": {
+    "parameters": 9899264,
+    "shape": [
+      1,
+      16,
+      16384
+    ]
+  },
+  "tiny_overfit": {
+    "steps": 26,
+    "initial_loss": 3.486088991165161,
+    "final_loss": 0.04976697638630867
+  },
+  "held_out": {
+    "training_sequences": 154,
+    "held_out_sequences": 38,
+    "steps": 80,
+    "batch": 16,
+    "sequence_length": 16,
+    "uniform_accuracy": 0.03125,
+    "oracle_after_two_tokens_accuracy": 1.0,
+    "initial": {
+      "loss": 3.4915332794189453,
+      "accuracy": 0.0,
+      "after_two_tokens_accuracy": 0.0
+    },
+    "final": {
+      "loss": 1.4999253749847412,
+      "accuracy": 0.5614035129547119,
+      "after_two_tokens_accuracy": 0.5883458852767944
+    }
+  }
+}

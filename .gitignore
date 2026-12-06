@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+
+# Virtual environment
+.venv/
+
+# Testing / typing / linting
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# OMEGA training artifacts
+artifacts/checkpoints/*
+artifacts/logs/*
+artifacts/evaluations/*
+
+# Keep artifact directories
+!artifacts/checkpoints/.gitkeep
+!artifacts/logs/.gitkeep
+!artifacts/evaluations/.gitkeep
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Large datasets
+data/
+datasets/
+
+# Logs
+*.log
+
+# Python build metadata
+*.egg-info/
+build/
+dist/
