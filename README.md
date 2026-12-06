@@ -34,7 +34,7 @@ Use Python 3.11.15 on Linux x86-64. The same hash-pinned requirements file is us
 python3.11 -m venv .venv-cpu
 source .venv-cpu/bin/activate
 python -m pip install --require-hashes --only-binary=:all: -r requirements-ci.txt
-python -m pytest -q
+PYTHONPATH=src python -m pytest -q
 ~~~
 
 ## Reproduce the local CUDA qualification
@@ -45,7 +45,7 @@ The measured environment used Ubuntu under WSL, Python 3.11.15, PyTorch 2.14.1+c
 uv venv --python 3.11 .venv
 uv pip sync --python .venv/bin/python requirements-tested-cu130.txt
 source .venv/bin/activate
-python -m pytest -q
+PYTHONPATH=src python -m pytest -q
 PYTHONPATH=src python scripts/phase2_omega_check.py --device cpu --output evidence/local-cpu.json
 PYTHONPATH=src python scripts/phase2_omega_check.py --device cuda --output evidence/local-cuda.json
 ~~~
