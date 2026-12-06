@@ -1,6 +1,6 @@
 # OMEGA-R0
 
-A PyTorch Transformer training prototype. I implemented the decoder, optimizer and precision helpers, and checkpoint restoration for deterministic continuation.
+A PyTorch Transformer training prototype and the implemented neural foundation of a broader cognitive intelligence research project. I implemented the decoder, optimizer and precision helpers, and checkpoint restoration for deterministic continuation.
 
 ## Three separate checks
 
@@ -11,6 +11,10 @@ A PyTorch Transformer training prototype. I implemented the decoder, optimizer a
 | Synthetic held-out evaluation | Separate small-model run, 80 updates, 154 train and 38 disjoint generated sequences | 56.14% held-out next-token accuracy on CPU and CUDA. Uniform chance was 3.125%. After two context tokens, accuracy was 58.83% against a 100% rule oracle. |
 
 The held-out score applies to the generated task and the small training configuration. The default-model result establishes forward execution. The recorded local GPU suite passed 558 tests, including exact continuation after interrupting and restoring training state.
+
+![Synthetic held-out task accuracy compared with uniform chance and a rule oracle](evidence/held-out-accuracy.png)
+
+The figure uses the stored synthetic CPU result. It shows two model evaluation scopes. The rule oracle applies after two context tokens. Neither scope measures natural-language generalization.
 
 ## How it works
 
@@ -51,3 +55,9 @@ PYTHONPATH=src python scripts/phase2_omega_check.py --device cuda --output evide
 ~~~
 
 Read the [CPU evaluation](evidence/phase2-cpu.json) and [CUDA evaluation](evidence/phase2-cuda.json) for the exact results and configuration.
+
+[Training data flow, evidence boundaries and future tests](ARCHITECTURE.md).
+
+## Attribution and usage
+
+Original materials by Soumya Subhankar Ranasingh are provided for portfolio inspection and technical discussion. Existing third-party terms apply to their respective materials. See the [copyright and usage notice](COPYRIGHT.md) for permissions and contact details.
