@@ -211,6 +211,8 @@ def test_amp_scaler_combinations_reject_before_zero_grad() -> None:
 
     for amp_config, grad_scaler, message in invalid_cases:
         with (
+            # Exercise input validation without entering any CUDA kernel.
+            mock.patch.object(torch.cuda, "is_available", return_value=True),
             mock.patch.object(
                 optimizer,
                 "zero_grad",
